@@ -4,7 +4,7 @@
 # A release changes nothing anywhere until each consumer's pin moves, and moving thirteen pins by
 # hand is the step that gets left half done. The release workflow runs this once Maven Central
 # serves the version. Each pull request is gated by its own repository's required checks and lands
-# through the shared auto-merge, which admits the estate app's pull requests on an
+# through the estate's auto-merge sweep, which admits the app's pull requests on an
 # adopt-build-conventions- branch, and a service redeploys on the merge behind its health gate. A
 # consumer the release breaks stays red and unmerged; one that breaks only in production fails
 # that gate and rolls back. Tagging the release is the decision a person makes.
