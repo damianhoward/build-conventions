@@ -67,8 +67,8 @@ each consumer's buildscript classpath, and the shared CI calls those builds with
 application: the image carries the diagnostic tools and no compiler, the distribution runs on it, and
 a missing module, a JDK below the floor and a failing smoke path each fail the build, and a service
 that cannot start in CI skips its smoke test. `dep-review.yml` fails a pull request on a high-severity
-advisory in what the diff adds. `dependabot-automerge.yml` behaves as it does everywhere else;
-merges still wait on the required checks.
+advisory in what the diff adds. Dependabot's pull requests merge through the estate's auto-merge
+sweep, which waits on the required checks as it does everywhere else.
 
 `dependency-check.yml` runs `:dependencyCheckAggregate` twice weekly over `:plugins` and
 `:catalog`. It matters more here than anywhere else: the Kotlin, Spotless, and
@@ -84,8 +84,8 @@ the `java-kotlin` analysis to read.
 Pushing a tag (`0.7.0`, with no leading `v`) publishes to Maven Central. Once Central serves the
 version, the release workflow runs `scripts/adopt-release.sh`, which opens an
 `Adopt build-conventions <version>` pull request in every repository that pins it. Each is gated by
-its own required checks and merged by the shared auto-merge, and a service redeploys behind its
-health gate. A consumer the release breaks stays red and unmerged.
+its own required checks and queued to merge by the estate's auto-merge sweep within half an hour,
+and a service redeploys behind its health gate. A consumer the release breaks stays red and unmerged.
 
 Raising `runtime-jdk-floor` and releasing is how a Temurin update reaches every service that carries
 its own runtime: each relinks its image, from a new commit, on the JDK the shared workflows pin.

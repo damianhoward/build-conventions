@@ -27,7 +27,7 @@ jobs:
 
   # A release is not delivered until its consumers run it, so the release proposes that itself:
   # once Maven Central serves the version, every repository that pins build-conventions gets a pull
-  # request moving the pin, gated by its own CI and merged by the shared auto-merge.
+  # request moving the pin, gated by its own CI and merged through the estate's auto-merge sweep.
   adopt:
     needs: release
     runs-on: ubuntu-26.04
