@@ -196,8 +196,12 @@ dependencyCheck {
     }
     analyzers {
         assemblyEnabled = false
-        nodeEnabled = false
-        nodeAuditEnabled = false
         nuspecEnabled = false
+        nodePackage {
+            enabled = false
+        }
+        nodeAudit {
+            enabled = false
+        }
     }
 }
