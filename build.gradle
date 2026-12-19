@@ -66,17 +66,20 @@ dependencyCheck {
     }
     analyzers {
         assemblyEnabled = false
-        nodeEnabled = false
-        nodeAuditEnabled = false
         nuspecEnabled = false
+        nodePackage {
+            enabled = false
+        }
         // kotlin-gradle-plugin is a direct dependency here, and it embeds yarn.lock and
         // pnpm-lock.yaml resources for its Kotlin/JS targets. The analyzer extracts them, calls
         // the NPM Audit API, cannot read a result, and reports `Analysis failed` — a lock file
-        // belonging to the Kotlin plugin's own test fixtures fails this repository's scan. Set
-        // here rather than in the convention plugins: their consumers scan runtimeClasspath, so
-        // no plugin jar reaches them and none has ever hit this. nodeAuditEnabled above does not
-        // cover these — Yarn and pnpm are separate analyzers behind their own nested flags.
+        // belonging to the Kotlin plugin's own test fixtures fails this repository's scan. The
+        // Yarn and pnpm flags are set here rather than in the convention plugins: their consumers
+        // scan runtimeClasspath, so no plugin jar reaches them and none has ever hit this.
+        // `enabled` does not cover these — Yarn and pnpm are separate analyzers behind their own
+        // flags.
         nodeAudit {
+            enabled = false
             yarnEnabled = false
             pnpmEnabled = false
         }

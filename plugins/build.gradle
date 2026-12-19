@@ -31,7 +31,7 @@ dependencies {
     // alone, at the exact Kotlin version the conventions compile with.
     implementation libs.kotlin.serialization.plugin
     implementation 'com.diffplug.spotless:spotless-plugin-gradle:8.12.0'
-    implementation 'org.owasp:dependency-check-gradle:13.0.0'
+    implementation 'org.owasp:dependency-check-gradle:13.1.0'
 
     // The same Jackson floor the convention plugins put under every consumer, applied here
     // because this project does not apply them to itself. dependency-check-gradle 12.2.2 — the
