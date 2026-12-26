@@ -27,7 +27,10 @@ def nvdApiKey = providers.environmentVariable('NVD_API_KEY').orNull
 // buildscript classpath Gradle's own copy replaces it. Forcing it higher would make this scan
 // report a classpath nothing loads, so the match is suppressed by name instead, and only for the
 // stdlib family: a toolchain artifact below 2.4.20 still fails the scan.
-def suppressions = layout.buildDirectory.file('dependency-check/kotlin-cpe-suppressions.xml')
+//
+// The underscore.js pair is matched by path, so the same advisories against any other copy still
+// fail the scan. 1.1.3 is the newest stupid-table-plugin, so there is no version to move to.
+def suppressions = layout.buildDirectory.file('dependency-check/suppressions.xml')
 def writeSuppressions = tasks.register('writeDependencyCheckSuppressions') {
     description = 'Writes this repository\'s dependency-check suppression file.'
     outputs.file(suppressions)
@@ -45,6 +48,14 @@ def writeSuppressions = tasks.register('writeDependencyCheckSuppressions') {
         its own stdlib to a consumer's buildscript.</notes>
         <packageUrl regex="true">^pkg:maven/org\\.jetbrains\\.kotlin/kotlin-stdlib.*$</packageUrl>
         <cve>CVE-2026-53914</cve>
+    </suppress>
+    <suppress>
+        <notes>dependency-check-core inlines stupidtable.min.js from this webjar into its HTML
+        report. The underscore.js 1.5.2 beside it belongs to the plugin's own browser tests, and
+        nothing loads it.</notes>
+        <filePath regex="true">.*stupid-table-plugin-1\\.1\\.3\\.jar.*[/\\\\]tests[/\\\\]underscore\\.js$</filePath>
+        <cve>CVE-2021-23358</cve>
+        <cve>CVE-2026-27601</cve>
     </suppress>
 </suppressions>
 '''
